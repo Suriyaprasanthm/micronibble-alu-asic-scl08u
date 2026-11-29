@@ -1,0 +1,10 @@
+VCD info: dumpfile alu_load_order.vcd opened for output.
+ALU LOAD-ORDER TEST STARTED
+LOAD ORDER: TOTAL=24576 PASS=24576 FAIL=0
+SIMULTANEOUS: TOTAL=64 PASS=64 FAIL=0
+========================================
+OVERALL TOTAL : 24640
+OVERALL PASS  : 24640
+OVERALL FAIL  : 0
+FINAL STATUS  : ALL TESTS PASSED
+========================================

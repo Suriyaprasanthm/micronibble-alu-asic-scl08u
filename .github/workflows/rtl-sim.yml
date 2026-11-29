@@ -1,0 +1,30 @@
+name: Exhaustive RTL Simulation & Integrity Check
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Icarus Verilog
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog
+
+      - name: Compile and Run 24,640-Vector Exhaustive Simulation
+        run: |
+          mkdir -p /tmp/sim_out
+          iverilog -g2001 -Wall -o /tmp/sim_out/alu_sim.vvp rtl/alu.v tb/tb_alu.v
+          cd /tmp/sim_out && vvp alu_sim.vvp | tee sim.log
+          grep -q "FINAL STATUS  : ALL TESTS PASSED" /tmp/sim_out/sim.log
+
+      - name: Verify GDSII MD5 Integrity
+        run: |
+          cd layout && md5sum -c OS0036_MicroNibble_ALU_19102026_v0_md5.txt
