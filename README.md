@@ -145,7 +145,12 @@ klayout OS0036_MicroNibble_ALU_19102026_v0.gds
 
 ---
 
-## Author
+## Author & Links
 
-**Suriya Prasanth M** — B.E. Electronics Engineering (VLSI Design & Technology), K.S. Rangasamy College of Technology  
+**Suriya Prasanth M** — B.E. Electronics Engineering (VLSI Design & Technology), K.S. Rangasamy College of Technology *(CSSR Club)*  
 *Designed, verified, and submitted for tape-out under the SCL 0.8 µm Open-Source MPW Programme.*
+
+- **Portfolio:** [suriyaprasanthm21-portfolio.web.app](https://suriyaprasanthm21-portfolio.web.app)
+- **LinkedIn:** [linkedin.com/in/suriya-prasanth-m-794108313](https://www.linkedin.com/in/suriya-prasanth-m-794108313/)
+- **GitHub Profile:** [@Suriyaprasanthm](https://github.com/Suriyaprasanthm)
+- **Sister Tape-Out ASIC:** [Multi-Mode Serial FIR Filter (`mm_fir` — SCL `OS0021`)](https://github.com/Suriyaprasanthm/mm-fir-asic-scl08u)
