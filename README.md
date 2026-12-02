@@ -153,4 +153,4 @@ klayout OS0036_MicroNibble_ALU_19102026_v0.gds
 - **Portfolio:** [suriyaprasanthm21-portfolio.web.app](https://suriyaprasanthm21-portfolio.web.app)
 - **LinkedIn:** [linkedin.com/in/suriya-prasanth-m-794108313](https://www.linkedin.com/in/suriya-prasanth-m-794108313/)
 - **GitHub Profile:** [@Suriyaprasanthm](https://github.com/Suriyaprasanthm)
-- **Sister Tape-Out ASIC:** [Multi-Mode Serial FIR Filter (`mm_fir` — SCL `OS0021`)](https://github.com/Suriyaprasanthm/mm-fir-asic-scl08u)
+- **Sister Tape-Out ASICs:** [Rad-Hard 2-Bit Bus Arbiter (`arbiter_2b` — SCL `OS0330`)](https://github.com/Suriyaprasanthm/arbiter-2b-asic-scl08u) · [Multi-Mode Serial FIR Filter (`mm_fir` — SCL `OS0021`)](https://github.com/Suriyaprasanthm/mm-fir-asic-scl08u)
