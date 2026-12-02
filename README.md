@@ -147,7 +147,7 @@ klayout OS0036_MicroNibble_ALU_19102026_v0.gds
 
 ## Author & Links
 
-**Suriya Prasanth M** — B.E. Electronics Engineering (VLSI Design & Technology), K.S. Rangasamy College of Technology *(CSSR Club)*  
+**Suriya Prasanth M** — B.E. Electronics Engineering (VLSI Design & Technology), K.S. Rangasamy College of Technology *(Vice President, VLSI Engineers and Developers Association · Member, S2S Club)*  
 *Designed, verified, and submitted for tape-out under the SCL 0.8 µm Open-Source MPW Programme.*
 
 - **Portfolio:** [suriyaprasanthm21-portfolio.web.app](https://suriyaprasanthm21-portfolio.web.app)
