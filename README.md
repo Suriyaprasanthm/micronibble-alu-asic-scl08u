@@ -4,6 +4,7 @@
 ![Technology](https://img.shields.io/badge/Foundry-SCL%200.8%C2%B5m%20CP8D-1b365d)
 ![Die Size](https://img.shields.io/badge/Die%20Size-2mm%20%C3%97%202mm%20(16--Pin%20DIP)-0f766e)
 ![DRC](https://img.shields.io/badge/KLayout%20DRC-0%20Violations-16a34a)
+![LVS](https://img.shields.io/badge/KLayout%20LVS-Clean%20Match-16a34a)
 ![Simulation](https://img.shields.io/badge/Exhaustive%20Sim-24%2C640%2F24%2C640%20PASS-16a34a)
 ![STA](https://img.shields.io/badge/STA%20(10%20MHz)-Setup%20%2B94.17ns%20%7C%20Hold%20%2B3.14ns-2563eb)
 ![License](https://img.shields.io/badge/License-MIT-blue)
@@ -24,7 +25,7 @@ A **4-bit Register-Loaded Combinational Arithmetic Logic Unit ASIC** (`alu`) imp
   - **Core**: `161` logic cells (`12` `DFFL11` flip-flops), `489` filler cells, `CORE_AREA 1170 × 1170 µm`.
   - **Timing (`10 MHz`)**: Setup Slack **`+94.17 ns`** (critical reg-to-reg path `5.52 ns`), Hold Slack **`+3.14 ns`**, WNS/TNS **`0.00 ns`**.
   - **Exhaustive Testbench**: **`24,640 / 24,640` tests PASSED** (`24,576` load-order permutations across all `A × B × opcode` combinations + `64` simultaneous-load priority checks, `0` failures) on both RTL and post-layout gate-level netlist (`alu_rt_sim.v`).
-  - **KLayout Physical Checks**: **`0` DRC violations** on both core (`alu_drc.txt`) and full chip (`OS0036_MicroNibble_ALU_19102026_v0_drc.txt`).
+  - **KLayout Physical Checks**: **`0` DRC violations** on both core (`alu_drc.txt`) and full chip (`OS0036_MicroNibble_ALU_04122026_v1_drc.txt`), and **LVS clean** (`OS0036_lvs_summary.txt` — `Congratulations! Netlists match.`).
 
 ---
 
@@ -64,9 +65,9 @@ micronibble-alu-asic-scl08u/
 │   └── tb_postlay_script.source
 ├── scripts/
 │   ├── openlane/             # config.json, pin_order.cfg, and OpenLane/OpenROAD TCL scripts
-│   └── klayout/              # def2gds.py, verilog2spice.py, cdl_gds_script.source
-├── layout/                   # Signoff GDSII (OS0036_MicroNibble_ALU_19102026_v0.gds), DRC & MD5 checksum
-└── reports/                  # STA timing reports, DRC reports, LVS database notes & simulation log
+│   └── klayout/              # def2gds.py, verilog2spice.py, integrate_padframe.py, cdl_gds_script.source
+├── layout/                   # Signoff GDSII (OS0036_MicroNibble_ALU_04122026_v1.gds), DRC & MD5 checksum
+└── reports/                  # STA timing reports, DRC reports, LVS verification summary & simulation log
 ```
 
 ---
@@ -93,8 +94,8 @@ FINAL STATUS  : ALL TESTS PASSED
 ### 2. Inspect Signoff GDSII & Verify Checksum
 ```bash
 cd layout
-md5sum -c OS0036_MicroNibble_ALU_19102026_v0_md5.txt
-klayout OS0036_MicroNibble_ALU_19102026_v0.gds
+md5sum -c OS0036_MicroNibble_ALU_04122026_v1_md5.txt
+klayout OS0036_MicroNibble_ALU_04122026_v1.gds
 ```
 
 ---
@@ -127,12 +128,12 @@ klayout OS0036_MicroNibble_ALU_19102026_v0.gds
 | Stage / Metric | Verified Result | Artifact |
 |---|---|---|
 | **Technology / PDK** | SCL 0.8 µm CMOS (`open_source_scl_cp8d`) | [config.json](scripts/openlane/config.json) |
-| **Die / Core Footprint** | `2.00 × 2.00 mm` chip (`1170 × 1170 µm` core) | [OS0036_MicroNibble_ALU_19102026_v0.gds](layout/OS0036_MicroNibble_ALU_19102026_v0.gds) |
+| **Die / Core Footprint** | `2.00 × 2.00 mm` chip (`1170 × 1170 µm` core) | [OS0036_MicroNibble_ALU_04122026_v1.gds](layout/OS0036_MicroNibble_ALU_04122026_v1.gds) |
 | **Package** | 16-Pin DIP CoB (`11 × 22.80 mm`, `7.62 × 2.54 mm` pitch, `3 × 3 mm` DAP) | [Pinout Diagram](assets/05_package_pinout_16dip.png) |
 | **Standard Cells** | `161` logic cells (`12` `DFFL11`), `489` fillers, `16` pads | [alu.gds](layout/alu.gds) |
 | **STA (`10 MHz` / `100 ns`)** | Setup Slack **`+94.17 ns`**, Hold Slack **`+3.14 ns`**, WNS/TNS **`0.00 ns`** | [timing_report.txt](reports/sta/timing_report.txt) |
 | **Exhaustive Sim (RTL & Post-Layout)** | **`24,640 / 24,640`** passed (`24,576` load-order + `64` priority, `0` fail) | [alu_rtl_sim_report.txt](reports/simulation/alu_rtl_sim_report.txt) |
-| **KLayout DRC** | Core & Full-Chip DRC **`0` violations** | [OS0036_MicroNibble_ALU_19102026_v0_drc.txt](layout/OS0036_MicroNibble_ALU_19102026_v0_drc.txt) |
+| **KLayout DRC & LVS** | Core & Full-Chip DRC **`0` violations** · LVS **Clean Match** | [OS0036_MicroNibble_ALU_04122026_v1_drc.txt](layout/OS0036_MicroNibble_ALU_04122026_v1_drc.txt) · [LVS](reports/lvs/OS0036_lvs_summary.txt) |
 
 ---
 

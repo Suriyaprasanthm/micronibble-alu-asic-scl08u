@@ -2,11 +2,11 @@ SCL CP8D - ALU DRC REPORT
 ================================================================================
 Design name    : ALU
 Top cell       : OS0036
-GDSII file     : OS0036_MicroNibble_ALU_19102026_v0.gds
-GDSII MD5      : a4298dd1b912f9953a0d655beb018801
-DRC deck       : drc.lydrc (SCL CP8D)
+GDSII file     : OS0036_MicroNibble_ALU_04122026_v1.gds
+GDSII MD5      : 04aa5e02fda26b3f4d260bc2fce1e926
+DRC deck       : drc.lydrc / cp8d_drc.drc (SCL CP8D)
 DRC tool       : KLayout
-Run date       : 29-10-2026 20:27:41
+Run date       : 04-12-2026
 
 VIOLATIONS BY RULE
 --------------------------------------------------------------------------------

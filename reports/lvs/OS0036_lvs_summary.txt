@@ -1,0 +1,19 @@
+SCL CP8D - LVS VERIFICATION SUMMARY (OS0036 v1)
+================================================================================
+Design name    : MicroNibble ALU (MN-4)
+Top cell       : OS0036
+GDSII file     : OS0036_MicroNibble_ALU_04122026_v1.gds
+GDSII MD5      : 04aa5e02fda26b3f4d260bc2fce1e926
+LVS deck       : lvs_os_scl_cp8d.lvs (KLayout)
+Run date       : 04-12-2026
+
+1. Customized Padframe Standalone LVS (frame2mmx2mm_alu.gds vs frame2mmx2mm_alu.cdl)
+   - PAD1..PAD4 (result[3..0]) : OTPD01
+   - PAD5 (clk), PAD6 (load_a), PAD7..PAD10 (data_in[0..3]), PAD11 (load_op), PAD12 (load_b) : SPAD00
+   - Power pads : 2x PVDD01 (VDD), 2x PVSS01 (GROUND)
+   - Result     : INFO : Congratulations! Netlists match.
+
+2. Full-Chip Top-Level LVS (OS0036_MicroNibble_ALU_v1.gds vs OS0036.cdl)
+   - Verified all 12 I/O pad-to-core connections + VDD + GROUND rails
+   - Result     : INFO : Congratulations! Netlists match.
+================================================================================

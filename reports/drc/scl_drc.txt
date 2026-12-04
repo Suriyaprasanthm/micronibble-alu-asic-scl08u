@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <report-database>
  <description>SCL DRC runset</description>
- <original-file/>
- <generator>drc: script='/home/suriya/PDK/SCL_0.8_PDK/digital_cp8d/Open_Source_SCL_0.8micron_PDK_digital/open_source_scl_cp8d/open_pdks/scl_cp8d/libs.tech/klayout/tech/drc/drc.lydrc'</generator>
+ <original-file>OS0036_MicroNibble_ALU_04122026_v1.gds</original-file>
+ <generator>drc: script='/home/echiphub/my_dtech_cp8d/Open_Source_SCL_0.8micron_PDK_digital/open_source_scl_cp8d/open_pdks/scl_cp8d/libs.tech/klayout/tech/drc/drc.lydrc'</generator>
  <top-cell>OS0036</top-cell>
  <tags>
  </tags>

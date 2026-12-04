@@ -27,4 +27,4 @@ jobs:
 
       - name: Verify GDSII MD5 Integrity
         run: |
-          cd layout && md5sum -c OS0036_MicroNibble_ALU_19102026_v0_md5.txt
+          cd layout && md5sum -c OS0036_MicroNibble_ALU_04122026_v1_md5.txt
