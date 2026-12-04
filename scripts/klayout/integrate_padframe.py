@@ -13,7 +13,7 @@ import pya
 PROJ_DIR = "/labroot/OpenLane/designs/project_scl_cp8d/alu"
 LVS_DRC_DIR = os.path.join(PROJ_DIR, "5_klayout/lvs_drc")
 PADS_GDS = "/home/echiphub/my_dtech_cp8d/Open_Source_SCL_0.8micron_PDK_digital/open_source_scl_cp8d/open_pdks/scl_cp8d/libs.ref/digital_cp8d/gds/pads_cp8d.gds"
-ORIG_V0_GDS = "/home/echiphub/micronibble-alu-asic-scl08u/layout/OS0036_MicroNibble_ALU_19102026_v0.gds"
+ORIG_V0_GDS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "os0036_corner_logo.gds")
 
 FRAME_IN_GDS = os.path.join(LVS_DRC_DIR, "frame2mmx2mm.gds")
 CORE_IN_GDS = os.path.join(LVS_DRC_DIR, "alu.gds")
@@ -279,8 +279,8 @@ def prepare_trimmed_core(top_layout):
     return core_cell
 
 
-def copy_v0_branding(top_layout, top_cell):
-    """Preserve the OS0036 corner label & swatches from v0 GDS (bottom-left corner)."""
+def copy_corner_branding(top_layout, top_cell):
+    """Preserve the OS0036 corner label & swatches from os0036_corner_logo.gds (bottom-left corner)."""
     if not os.path.exists(ORIG_V0_GDS):
         return
     vl = pya.Layout()
@@ -328,8 +328,8 @@ def build_top_chip():
     top_cell.insert(pya.DCellInstArray(frame_cell.cell_index(), pya.DTrans(pya.DTrans.R0, 0.0, 0.0)))
     top_cell.insert(pya.DCellInstArray(core_cell.cell_index(), pya.DTrans(pya.DTrans.R0, 0.0, 0.0)))
 
-    # Preserve OS0036 corner artwork from v0
-    copy_v0_branding(top_layout, top_cell)
+    # Preserve OS0036 corner artwork
+    copy_corner_branding(top_layout, top_cell)
 
     m1 = top_layout.layer(8, 0)
     m2 = top_layout.layer(10, 0)
